@@ -1,6 +1,9 @@
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { fileURLToPath } from 'url';
+import { defineConfig } from 'vite';
+
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
   return {
@@ -12,11 +15,11 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const rootAssets = path.resolve(__dirname, 'assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const rootAssets = path.resolve(rootDir, 'assets');
           const distAssets = path.resolve(distDir, 'assets');
           if (fs.existsSync(distDir) && fs.existsSync(rootAssets)) {
-            fs.cpSync(rootAssets, distAssets, {recursive: true, force: true});
+            fs.cpSync(rootAssets, distAssets, { recursive: true, force: true });
           }
         },
       },
@@ -24,11 +27,11 @@ export default defineConfig(() => {
     build: {
       rollupOptions: {
         input: {
-          main: path.resolve(__dirname, 'index.html'),
-          about: path.resolve(__dirname, 'about.html'),
-          services: path.resolve(__dirname, 'services.html'),
-          projects: path.resolve(__dirname, 'projects.html'),
-          contact: path.resolve(__dirname, 'contact.html'),
+          main: path.resolve(rootDir, 'index.html'),
+          about: path.resolve(rootDir, 'about.html'),
+          services: path.resolve(rootDir, 'services.html'),
+          projects: path.resolve(rootDir, 'projects.html'),
+          contact: path.resolve(rootDir, 'contact.html'),
         },
       },
     },
